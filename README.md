@@ -260,6 +260,16 @@ The infrastructure can be recreated consistently using Terraform configuration f
 - Implemented high availability across multiple Availability Zones
 - Enabled automatic instance replacement and scaling
 
+### v3.2
+
+- Registered custom domain (brandonlambert.xyz)
+- Migrated DNS management to AWS Route53
+- Implemented AWS Certificate Manager (ACM)
+- Added HTTPS listener to Application Load Balancer
+- Configured TLS certificate for terraform.brandonlambert.xyz
+- Implemented HTTP to HTTPS redirection
+- Published application via a custom domain
+
 ## Screenshots
 
 ### AWS VPC Created with Terraform
@@ -325,6 +335,20 @@ To validate the Auto Scaling Group, an EC2 instance was manually terminated.
 The Auto Scaling Group detected the reduction in capacity and automatically launched a replacement instance. The new instance successfully registered with the Target Group and passed Application Load Balancer health checks, restoring the environment to its desired state.
 
 ![ASG Self Healing](screenshots/asg-self-healing.png)
+
+## Custom Domain & HTTPS
+
+### Route53 DNS Record
+
+![Route53 Record](screenshots/route53-record.png)
+
+### ACM Certificate
+
+![ACM Certificate](screenshots/acm-certificate.png)
+
+### HTTPS Website
+
+![HTTPS Website](screenshots/https-website.png)
 
 ## Results
 
